@@ -1,0 +1,1211 @@
+/* Ramadan Calendar Portal Styling */
+.ramadan-portal .calendar-icon-box {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.shadow-gold {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+.ramadan-portal:hover .calendar-icon-box {
+    background: rgba(212, 175, 55, 0.15);
+}
+
+/* Calendar Table Styling */
+.calendar-table-wrapper {
+    width: 100%;
+    margin-top: 30px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow-x: auto;
+}
+
+.ramadan-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.ramadan-table th,
+.ramadan-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.ramadan-table th {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ramadan-table tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.highlight-day {
+    background: rgba(212, 175, 55, 0.15) !important;
+    font-weight: bold;
+    color: #fff;
+}
+
+.calendar-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.region-differences {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+}
+
+.region-differences p {
+    color: var(--gold);
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.region-differences span {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+    .view-container {
+        padding: 150px 20px 60px;
+    }
+
+    .ramadan-table th,
+    .ramadan-table td {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+
+/* City Selector Styling */
+.city-selector-wrapper {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.city-selector-wrapper label {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+#city-select {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#city-select:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+}
+
+#city-select option {
+    background: var(--bg-dark);
+    color: var(--text);
+}
+
+:root {
+
+    --bg-dark: #02040a;
+    /* Deep night blue */
+    --accent-ani: #ffcc00;
+    /* Gold */
+    --accent-chisa: #ffffff;
+    /* Silver/Pearl */
+    --gold: #d4af37;
+    --indigo: #1a1a2e;
+    --glass: rgba(255, 255, 255, 0.02);
+    --border: rgba(212, 175, 55, 0.15);
+    /* Gold-tinted border */
+    --text: #fdf5e6;
+    /* Old Lace */
+    --text-dim: rgba(253, 245, 230, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    /* We'll use JS for scrolling or specific view height */
+    height: 100vh;
+}
+
+/* Starry Night Background */
+.cyber-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle at center, #16213e 0%, #02040a 100%);
+}
+
+.hex-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 130px 80px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.3;
+    animation: stars 100s linear infinite;
+}
+
+@keyframes stars {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-200px);
+    }
+}
+
+/* Hanging Lanterns */
+.lantern-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+.lantern {
+    width: 80px;
+    height: 120px;
+    background-image: url('fonus_no_bg-removebg-preview.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: sway 5s ease-in-out infinite alternate;
+    transform-origin: top center;
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.8)) sepia(1) saturate(5) hue-rotate(-10deg);
+    /* Stronger gold/amber glow */
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-5deg);
+    }
+
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+/* Crescent Moon */
+.crescent-moon {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 15px 15px 0 0 var(--gold);
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+    z-index: 1;
+}
+
+/* Hub Header Styling */
+.hub-title {
+    text-align: center;
+    margin-bottom: 30px;
+    z-index: 10;
+}
+
+.hub-title h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #d4af37, #fdf5e6, #d4af37);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.hub-title p {
+    color: var(--text-dim);
+    letter-spacing: 2px;
+}
+
+/* Digital Clock Styling */
+.cyber-clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin: 15px 0 5px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    letter-spacing: 3px;
+    background: rgba(212, 175, 55, 0.05);
+    padding: 5px 25px;
+    border-radius: 30px;
+    display: inline-block;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.cyber-countdown {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.countdown-time {
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--gold);
+}
+
+.countdown-label {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+/* Glow Effect instead of Scanner */
+.scanner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% -20%, rgba(212, 175, 55, 0.1), transparent 70%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes scan {
+    0% {
+        top: -10%;
+    }
+
+    100% {
+        top: 110%;
+    }
+}
+
+/* 3D Container */
+.portal-wrapper {
+    perspective: 1500px;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.portal-hub {
+    display: flex;
+    gap: 50px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* Mihrab Arch Shape */
+.portal-card {
+    position: relative;
+    width: 320px;
+    height: 520px;
+    background: rgba(10, 15, 30, 0.6);
+    /* Deeper translucent fill */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    /* Refined Mihrab Path (Pointed Islamic Arch) */
+    clip-path: polygon(50% 0%,
+            68% 4%,
+            82% 11%,
+            93% 22%,
+            100% 35%,
+            100% 100%,
+            0% 100%,
+            0% 35%,
+            7% 22%,
+            18% 11%,
+            32% 4%);
+
+    /* Fallback */
+    border-radius: 160px 160px 0 0;
+
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transform-style: preserve-3d;
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glow border using pseudo-element */
+.portal-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.3;
+    transition: opacity 0.5s ease;
+}
+
+.portal-card:hover::after {
+    opacity: 1;
+    background: linear-gradient(135deg, #fff, var(--gold), #fff);
+}
+
+.portal-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Mihrab Apex Decoration */
+.apex-icon {
+    position: absolute;
+    top: 5px;
+    /* Near the point */
+    left: 50%;
+    transform: translateX(-50%) translateZ(60px);
+    width: 60px;
+    height: 60px;
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+    transition: all 0.5s ease;
+}
+
+.apex-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.portal-card:hover .apex-icon {
+    transform: translateX(-50%) translateZ(80px) scale(1.2);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+
+/* Avatar with Halo */
+.halo-container {
+    position: absolute;
+    top: 60px;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(50px);
+}
+
+.halo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.6;
+    transition: all 0.5s ease;
+    animation: haloPulse 3s infinite ease-in-out;
+}
+
+@keyframes haloPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+.portal-card:hover .halo {
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.6) 0%, rgba(212, 175, 55, 0.1) 40%, transparent 80%);
+    transform: scale(1.4);
+}
+
+.portal-avatar {
+    width: 170px;
+    height: 170px;
+    background: #000;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+    transition: all 0.5s ease;
+}
+
+.portal-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Changed to contain to avoid awkward crops, with fallback center focus */
+    object-position: center bottom;
+    /* Often avatars have bodies at bottom, head at center */
+    transition: transform 0.6s ease;
+}
+
+.portal-card:hover .portal-avatar img {
+    transform: scale(1.15);
+}
+
+.portal-card:hover .portal-avatar {
+    transform: scale(1.05) translateZ(30px);
+}
+
+.portal-info {
+    transform: translateZ(30px);
+    text-align: center;
+}
+
+.portal-info h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.portal-info p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Link View */
+/* Link View Overhaul */
+.profile-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #02040a 100%);
+    display: none;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.view-container {
+    width: 95%;
+    max-width: 800px;
+    min-height: 150vh;
+    margin: 40px auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(10, 15, 30, 0.8);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    padding: 200px 60px 100px;
+    /* Pushing content further down from the peak */
+
+    /* Extra Elongated Mihrab Path */
+    clip-path: polygon(50% 0%,
+            75% 2%,
+            90% 7%,
+            97% 15%,
+            100% 25%,
+            100% 100%,
+            0% 100%,
+            0% 25%,
+            3% 15%,
+            10% 7%,
+            25% 2%);
+
+    border-radius: 400px 400px 0 0;
+    box-shadow: 0 0 150px rgba(0, 0, 0, 1);
+}
+
+/* Gold glow border for the whole container */
+.view-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.mihrab-header {
+    margin-bottom: 50px;
+    /* More space between avatar and name */
+    display: flex;
+    justify-content: center;
+}
+
+.profile-bio {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-bio h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #d4af37, #fff, #d4af37);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.profile-bio p {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.bio-text {
+    max-width: 400px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin: 0 auto 25px;
+}
+
+.social-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.social-row a {
+    width: 45px;
+    height: 45px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-row a img {
+    width: 24px;
+    opacity: 0.8;
+}
+
+.social-row a:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.taplink-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    /* More breathing room */
+}
+
+.tap-item {
+    width: 100%;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tap-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.tap-item:hover::after {
+    transform: translateX(100%);
+}
+
+.tap-item:hover {
+    background: rgba(212, 175, 55, 0.05);
+    border-color: var(--gold);
+    transform: scale(1.02);
+}
+
+.tap-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tap-icon img {
+    width: 28px;
+}
+
+.tap-content h3 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+}
+
+.tap-content p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.view-active {
+    display: block;
+    animation: reveal 1s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+@keyframes reveal {
+    0% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background: rgba(10, 15, 30, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 100;
+    box-shadow: 0 510px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close-icon {
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+    margin-top: -2px;
+    /* Precision alignment for &times; */
+    transition: transform 0.4s ease;
+}
+
+.close-btn:hover {
+    background: var(--gold);
+    transform: rotate(90deg) scale(1.1);
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+}
+
+.close-btn:hover .close-icon {
+    color: #000;
+}
+
+@media (max-width: 650px) {
+    .view-container {
+        padding: 0 10px;
+    }
+
+    .profile-bio h2 {
+        font-size: 1.8rem;
+    }
+
+    .mihrab-header {
+        width: 240px;
+        height: 320px;
+    }
+}
+/* Google Maps Styling */
+.cyber-map {
+    width: 100%;
+    height: 300px;
+    background: rgba(10, 15, 30, 0.5);
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+#mosque-map-container {
+    animation: fadeIn 0.5s ease;
+    margin-top: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Member List Styling */
+.member-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px 0;
+    animation: fadeIn 0.5s ease;
+}
+
+.member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    background: rgba(212, 175, 55, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.member-card:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+}
+
+.member-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+}
+
+.member-card:hover .member-avatar {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.member-name {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-align: center;
+    letter-spacing: 0.5px;
+    word-break: break-all;
+    line-height: 1.3;
+}
+
+.member-card:hover .member-name {
+    color: var(--gold);
+}
+
+@media (max-width: 400px) {
+    .member-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .member-avatar {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Admin Member Styling */
+.member-admin {
+    background: rgba(212, 175, 55, 0.08) !important;
+    border-color: var(--gold) !important;
+    position: relative;
+}
+
+.member-admin .member-avatar {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+.member-admin .member-name {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.admin-badge {
+    font-size: 0.55rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* Join Group Button */
+.join-group-btn {
+    grid-column: 1 / -1;
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    margin-top: 5px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.join-group-btn:hover {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.1));
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ============ MOBILE RESPONSIVE ============ */
+@media (max-width: 768px) {
+    /* Hub Layout */
+    .portal-hub {
+        flex-direction: column;
+        gap: 25px;
+        align-items: center;
+    }
+
+    .portal-wrapper {
+        padding: 20px;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hub-title h1 {
+        font-size: 1.8rem;
+        letter-spacing: 3px;
+    }
+
+    .hub-title p {
+        font-size: 0.75rem;
+    }
+
+    /* Portal Cards */
+    .portal-card {
+        width: 240px;
+        height: 380px;
+        padding: 20px;
+    }
+
+    .portal-info h2 {
+        font-size: 1.1rem;
+    }
+
+    .portal-info p {
+        font-size: 0.7rem;
+    }
+
+    /* Lanterns */
+    .lantern {
+        width: 50px;
+        height: 75px;
+    }
+
+    .crescent-moon {
+        width: 40px;
+        height: 40px;
+        top: 30px;
+        right: 30px;
+    }
+
+    /* Profile View */
+    .profile-view {
+        padding: 10px;
+    }
+
+    .view-container {
+        width: 100%;
+        margin: 20px auto;
+        padding: 150px 25px 60px;
+        clip-path: none;
+        border-radius: 30px;
+        min-height: auto;
+    }
+
+    .view-container::after {
+        clip-path: none;
+        border-radius: 30px;
+    }
+
+    .mihrab-header {
+        width: 200px;
+        height: 260px;
+        margin-bottom: 30px;
+    }
+
+    .halo-container {
+        width: 140px !important;
+        height: 140px !important;
+    }
+
+    .portal-avatar {
+        width: 130px;
+        height: 130px;
+    }
+
+    /* Profile Bio */
+    .profile-bio h2 {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+    }
+
+    .profile-bio p {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .bio-text {
+        font-size: 0.85rem;
+        max-width: 100%;
+    }
+
+    /* Social Row */
+    .social-row {
+        gap: 12px;
+    }
+
+    .social-row a {
+        width: 40px;
+        height: 40px;
+    }
+
+    .social-row a img {
+        width: 20px;
+    }
+
+    /* Tap Items */
+    .taplink-stack {
+        gap: 15px;
+    }
+
+    .tap-item {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .tap-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .tap-icon img {
+        width: 22px;
+    }
+
+    .tap-content h3 {
+        font-size: 0.9rem;
+    }
+
+    .tap-content p {
+        font-size: 0.75rem;
+    }
+
+    /* Clock */
+    .cyber-clock {
+        font-size: 1rem;
+        padding: 4px 18px;
+    }
+
+    .cyber-countdown {
+        font-size: 0.7rem;
+    }
+
+    /* Calendar */
+    .ramadan-table th,
+    .ramadan-table td {
+        padding: 8px 6px;
+        font-size: 0.72rem;
+    }
+
+    /* Close Button */
+    .close-btn {
+        top: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .close-icon {
+        font-size: 22px;
+    }
+
+    /* Map */
+    .cyber-map {
+        height: 250px;
+    }
+
+    /* Member List */
+    .member-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .member-card {
+        padding: 10px 5px;
+    }
+
+    .member-avatar {
+        width: 45px;
+        height: 45px;
+    }
+
+    .member-name {
+        font-size: 0.58rem;
+    }
+
+    .admin-badge {
+        font-size: 0.48rem;
+        padding: 1px 5px;
+    }
+
+    .join-group-btn {
+        font-size: 0.72rem;
+        padding: 10px 15px;
+    }
+}
+
+/* Extra Small Phones */
+@media (max-width: 380px) {
+    .portal-card {
+        width: 200px;
+        height: 320px;
+    }
+
+    .view-container {
+        padding: 120px 15px 40px;
+    }
+
+    .profile-bio h2 {
+        font-size: 1.3rem;
+    }
+
+    .tap-content h3 {
+        font-size: 0.8rem;
+    }
+
+    .tap-content p {
+        font-size: 0.68rem;
+    }
+
+    .member-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .member-name {
+        font-size: 0.52rem;
+    }
+
+    .cyber-clock {
+        font-size: 0.85rem;
+    }
+}
+
+/* Fix mobile scroll for hub */
+@media (max-width: 768px) {
+    body {
+        overflow: auto;
+        height: auto;
+    }
+
+    .portal-wrapper {
+        min-height: 100vh;
+        height: auto;
+        overflow-y: auto;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
